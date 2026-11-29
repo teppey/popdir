@@ -289,7 +289,7 @@ def Filter(winid: number, key: string): bool
     const state = GetState(winid)
     var keep_key_stack = false
 
-    if key == "\<Enter>" || key == "\<Space>"
+    if key == "\<CR>" || key == "\<NL>" || key == "\<Space>"
         DoOpen(state)
     elseif key == '-'
          DoParentDir(state)
@@ -316,10 +316,10 @@ def Filter(winid: number, key: string): bool
         else
             DoBottom(state)
         endif
-    elseif key == 'j'
-        # j: <count> lines downward
+    elseif key == 'j' || key == 'J' || key == "\<Down>" || key == "\<C-N>"
+        # j, J, <Down>, <C-N>: <count> lines downward
         DoUpDown(state, 1)
-    elseif key == 'k'
+    elseif key == 'k' || key == 'K' || key == "\<Up>" || key == "\<C-P>"
         # k: <count> lines upward
         DoUpDown(state, -1)
     elseif index(COMMAND_AS_IS, key) >= 0
@@ -367,11 +367,11 @@ def Filter(winid: number, key: string): bool
         DoCopyFile(state)
     elseif key == 'r'
         DoView(state)
+    elseif key == 'x' || key == 'X' || key == "\<Esc>" || key == "\<C-C>"
+        DoClose(state)
     elseif key =~ '[gz0-9]'
         add(state.key_stack, key)
         keep_key_stack = true
-    else
-        popup_filter_menu(state.winid, key)
     endif
 
     if !keep_key_stack
@@ -695,4 +695,8 @@ def DoView(state: State): void
     elseif ftype == 'dir'
         Update(state.winid, path)
     endif
+enddef
+
+def DoClose(state: State): void
+    popup_close(state.winid, -1)
 enddef
