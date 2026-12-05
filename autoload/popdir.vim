@@ -7,6 +7,7 @@ vim9script
 
 const POPDIR_DEFAULT_OPTIONS: dict<any> = {
     show_hidden: false,
+    hidden_pattern: '^\.',
     maxheight: 40,
     minheight: 30,
     minwidth: 26,
@@ -33,7 +34,7 @@ export def Open(path: string = ''): void
         extend(options, g:popdir_options)
     endif
 
-    const file_infos = ListDir(dirpath, options.show_hidden)
+    const file_infos = ListDir(dirpath, options.show_hidden, options.hidden_pattern)
     const display_names = DisplayNames(file_infos)
     const winid = popup_menu(display_names, {
         maxheight: options.maxheight,
@@ -47,7 +48,7 @@ export def Open(path: string = ''): void
         filter: Filter,
     })
 
-    const state = State.new(winid, dirpath, file_infos, options.show_hidden)
+    const state = State.new(winid, dirpath, file_infos, options.show_hidden, options.hidden_pattern)
     SetState(winid, state)
 enddef
 
@@ -114,9 +115,10 @@ class State
     var current: FileInfo
     var key_stack: list<string>
     var show_hidden: bool
+    var hidden_pattern: string
     var search: tuple<string, Direction>
 
-    def new(this.winid, this.dirpath, this.file_infos, this.show_hidden)
+    def new(this.winid, this.dirpath, this.file_infos, this.show_hidden, this.hidden_pattern)
     enddef
 
     def SetDirPath(dirpath: string): void
@@ -241,12 +243,12 @@ def Compare(a: FileInfo, b: FileInfo): number
     endif
 enddef
 
-def ListDir(dirpath: string, hidden: bool = false): list<FileInfo>
+def ListDir(dirpath: string, hidden: bool, hidden_pattern: string): list<FileInfo>
     final finfos: list<FileInfo> = []
     for [i, name] in items(readdir(dirpath))
         const ftype = getftype($'{dirpath}/{name}')
         const finfo = FileInfo.new(dirpath, name, ftype)
-        if hidden || name[0] != '.'
+        if hidden || name !~ hidden_pattern
             add(finfos, finfo)
         endif
     endfor
@@ -261,7 +263,7 @@ def Update(winid: number, dirpath: string): void
     endif
 
     const state = GetState(winid)
-    const file_infos = ListDir(dirpath, state.show_hidden)
+    const file_infos = ListDir(dirpath, state.show_hidden, state.hidden_pattern)
     state.SetDirPath(dirpath)
     state.SetFileInfos(file_infos)
     SetState(winid, state)
