@@ -428,6 +428,10 @@ def Filter(winid: number, key: string): bool
         DoSplit(state)
     elseif key == 'v'
         DoVSplit(state)
+    elseif key == 'y'
+        DoYankName(state)
+    elseif key == 'Y'
+        DoYankPath(state)
     elseif key =~ '[gz0-9]'
         add(state.key_stack, key)
         keep_key_stack = true
@@ -797,5 +801,17 @@ def DoVSplit(state: State): void
     if finfo.ftype == 'file'
         popup_close(state.winid, -1)
         SafeVSplit(finfo.Path())
+    endif
+enddef
+
+def DoYankName(state: State): void
+    if state.HasCurrent()
+        setreg('', state.current.name)
+    endif
+enddef
+
+def DoYankPath(state: State): void
+    if state.HasCurrent()
+        setreg('', state.current.Path())
     endif
 enddef
