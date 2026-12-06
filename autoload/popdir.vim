@@ -426,6 +426,8 @@ def Filter(winid: number, key: string): bool
         DoToggleSize(state)
     elseif key == 's'
         DoSplit(state)
+    elseif key == 'v'
+        DoVSplit(state)
     elseif key =~ '[gz0-9]'
         add(state.key_stack, key)
         keep_key_stack = true
@@ -483,6 +485,11 @@ enddef
 def SafeSplit(path: string): void
     const safe = SafePath(path)
     execute $'silent split {safe}'
+enddef
+
+def SafeVSplit(path: string): void
+    const safe = SafePath(path)
+    execute $'silent vsplit {safe}'
 enddef
 
 def DoParentDir(state: State): void
@@ -778,5 +785,17 @@ def DoSplit(state: State): void
     if finfo.ftype == 'file'
         popup_close(state.winid, -1)
         SafeSplit(finfo.Path())
+    endif
+enddef
+
+def DoVSplit(state: State): void
+    if !state.HasCurrent()
+        return
+    endif
+
+    const finfo = state.current.Resolve()
+    if finfo.ftype == 'file'
+        popup_close(state.winid, -1)
+        SafeVSplit(finfo.Path())
     endif
 enddef
