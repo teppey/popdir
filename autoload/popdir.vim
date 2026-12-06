@@ -424,6 +424,8 @@ def Filter(winid: number, key: string): bool
         DoClose(state)
     elseif key == 'i'
         DoToggleSize(state)
+    elseif key == 's'
+        DoSplit(state)
     elseif key =~ '[gz0-9]'
         add(state.key_stack, key)
         keep_key_stack = true
@@ -476,6 +478,11 @@ enddef
 def SafeView(path: string): void
     const safe = SafePath(path)
     execute $'silent view {safe}'
+enddef
+
+def SafeSplit(path: string): void
+    const safe = SafePath(path)
+    execute $'silent split {safe}'
 enddef
 
 def DoParentDir(state: State): void
@@ -736,6 +743,7 @@ def FindAndMove(state: State, name: string)
     endif
 enddef
 
+# TODO: ファイル以外の場合は何もしない
 def DoView(state: State): void
     if !state.HasCurrent()
         return
@@ -759,4 +767,16 @@ enddef
 def DoToggleSize(state: State): void
     state.SetShowSize(!state.show_size)
     Update(state.winid, state.dirpath)
+enddef
+
+def DoSplit(state: State): void
+    if !state.HasCurrent()
+        return
+    endif
+
+    const finfo = state.current.Resolve()
+    if finfo.ftype == 'file'
+        popup_close(state.winid, -1)
+        SafeSplit(finfo.Path())
+    endif
 enddef
