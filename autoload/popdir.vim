@@ -115,6 +115,7 @@ class State
     var current: FileInfo
     var key_stack: list<string>
     var show_hidden: bool
+    var show_size: bool
     var hidden_pattern: string
     var search: tuple<string, Direction>
 
@@ -158,6 +159,10 @@ class State
         this.show_hidden = show_hidden
     enddef
 
+    def SetShowSize(show_size: bool): void
+        this.show_size = show_size
+    enddef
+
     def SetSearch(pattern: string, direction: Direction): void
         this.search = (pattern, direction)
     enddef
@@ -189,6 +194,52 @@ enddef
 
 def DisplayNames(file_infos: list<FileInfo>): list<string>
     return mapnew(file_infos, (_, fi) => fi.DisplayName())
+enddef
+
+const SIZE_UNITS: list<tuple<string, float>> = [
+    ('T', pow(1024, 4)),
+    ('G', pow(1024, 3)),
+    ('M', pow(1024, 2)),
+    ('K', pow(1024, 1)),
+]
+
+def ReadableSize(nbytes: number): string
+    const sign = (nbytes < 0) ? '-' : ''
+    const nbytes_abs = abs(nbytes)
+    for [suffix, n] in SIZE_UNITS
+        if nbytes_abs >= n
+            return printf('%s%.1f%s', sign, nbytes_abs / n, suffix)
+        endif
+    endfor
+
+    return $'{sign}{nbytes_abs}B'
+enddef
+
+def DisplayNamesWithSize(file_infos: list<FileInfo>): list<string>
+    var max_name_len: number
+    var max_size_len: number
+    final pairs: list<tuple<string, string>> = []
+    for finfo in file_infos
+        const display_name = finfo.DisplayName()
+        var size = ''
+        if finfo.ftype == 'file'
+            const num_size = getfsize(finfo.Path())
+            if num_size >= 0
+                size = ReadableSize(num_size)
+            endif
+            max_name_len = max([max_name_len, len(display_name)])
+            max_size_len = max([max_size_len, len(size)])
+        endif
+        add(pairs, (display_name, size))
+    endfor
+
+    var lines: list<string>
+    for [display_name, size] in pairs
+        const line = printf('%-*s%8s%*s', max_name_len, display_name, ' ', max_size_len, size)
+        add(lines, line)
+    endfor
+
+    return lines
 enddef
 
 def Parent(path: string): string
@@ -268,8 +319,8 @@ def Update(winid: number, dirpath: string): void
     state.SetFileInfos(file_infos)
     SetState(winid, state)
 
-    const display_names = DisplayNames(file_infos)
-    popup_settext(winid, display_names)
+    const lines = state.show_size ? DisplayNamesWithSize(file_infos) : DisplayNames(file_infos)
+    popup_settext(winid, lines)
     popup_setoptions(winid, { title: Title(dirpath) })
     win_execute(winid, 'vim9 cursor(1, 1)')
 enddef
@@ -371,6 +422,8 @@ def Filter(winid: number, key: string): bool
         DoView(state)
     elseif key == 'x' || key == 'X' || key == "\<Esc>" || key == "\<C-C>"
         DoClose(state)
+    elseif key == 'i'
+        DoToggleSize(state)
     elseif key =~ '[gz0-9]'
         add(state.key_stack, key)
         keep_key_stack = true
@@ -701,4 +754,9 @@ enddef
 
 def DoClose(state: State): void
     popup_close(state.winid, -1)
+enddef
+
+def DoToggleSize(state: State): void
+    state.SetShowSize(!state.show_size)
+    Update(state.winid, state.dirpath)
 enddef
