@@ -446,6 +446,7 @@ def Filter(winid: number, key: string): bool
     return true
 enddef
 
+# TODO: echomsgの使用を検討
 def ShowError(message: string): void
     echohl ErrorMsg
     echo message
@@ -574,6 +575,7 @@ def DoDelete(state: State): void
     if choice == 1
         const result = delete(path, flags)
         if result != 0
+            # TODO: returnする
             ShowError($'Failed to delete the {kind}: {path}')
         endif
         Update(state.winid, state.dirpath)
