@@ -29,6 +29,8 @@ export def Open(path: string = ''): void
         return
     endif
 
+    dirpath = TrimSlash(fnamemodify(dirpath, ':p'))
+
     final options: dict<any> = copy(POPDIR_DEFAULT_OPTIONS)
     if exists('g:popdir_options')
         extend(options, g:popdir_options)
