@@ -780,8 +780,10 @@ def DoClose(state: State): void
 enddef
 
 def DoToggleSize(state: State): void
+    const lnum = line('.', state.winid)
     state.SetShowSize(!state.show_size)
     Update(state.winid, state.dirpath)
+    win_execute(state.winid, $'vim9 cursor({lnum}, 1)')
 enddef
 
 def DoSplit(state: State): void
