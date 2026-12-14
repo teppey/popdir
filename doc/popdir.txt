@@ -1,0 +1,187 @@
+*popdir.txt*  Plugin for directory browsing in the popup window
+
+Version: 1.0
+Author: Teppei Hamada <temada@gmail.com>
+
+1. Overview                                                     |popdir-intro|
+2. Requirements                                          |popdir-requirements|
+3. Install                                                    |popdir-install|
+4. Command                                                    |popdir-command|
+5. Configuration                                               |popdir-config|
+6. Key-Mapping                                            |popdir-key-mapping|
+
+==============================================================================
+1. Overview ~
+                                                                *popdir-intro*
+
+このプラグインはディレクトリの内容をポップアップウィンドウに表示し、ファイル
+を開いたり、別のディレクトリに移動したりすることができます。ファイルをコピー
+するなど、ファイルやディレクトリに対する操作も備えています。
+
+
+==============================================================================
+2. Requirements ~
+                                                         *popdir-requirements*
+
+This plugin works with Vim 9.2 or later versions that support the popup
+window and Vim9 script.
+
+
+==============================================================================
+3. Install ~
+                                                              *popdir-install*
+
+Place `autoload/popdir.vim` and `plugin/popdir.vim` into runtime directory:
+
+    Unix/macOS: >
+        ~/.vim/autoload/popdir.vim
+        ~/.vim/plugin/popdir.vim
+<
+    Windows: >
+        %USERPROFILE%\vimfiles\autoload\popdir.vim
+        %USERPROFILE%\vimfiles\plugin\popdir.vim
+<
+
+If you need a help file, place `doc/popdir.txt` into runtime directory and run
+`:helptags ~/.vim/doc` (Unix/macOS) or `:helptags %USERPROFILE%\vimfiles\doc`
+(Windows).
+
+This plugin is invoked with the command |:PopDir|. To assign the execution of
+this command to a keymap, for example, set the following in ~/.vimrc: >
+
+    nnoremap <silent> <Leader>d :PopDir<CR>
+<
+
+
+==============================================================================
+4. Command ~
+                                                              *popdir-command*
+
+:PopDir [path]                                         *:PopDir* *popdir-popdir*
+    カーソル付近にポップアップウィンドウを開き [path] で指定されたディレクトリの内容を表示します。
+	ディレクトリのパスは以下のように決定されます。
+
+		1. [path] がディレクトリのパスなら、そのディレクトリ
+		2. [path] がファイルのパスなら、そのファイルが置かれているディレクトリ
+		3. [path] が省略されたら、現在のウィンドウで開いているファイルが置かれているディレクトリ
+		4. [path] が省略され現在のウィンドウがファイルに紐付いていないなら、現在のディレクトリ（`getcwd()`の戻り値）
+
+    Example of map to this command: >
+
+        nnoremap <silent> <Leader>f :PopDir<CR>
+<
+
+
+==============================================================================
+5. Variable ~
+                                              *popdir-variable* *popdir-config*
+
+`g:popdir_options` というグローバル変数を `~/.vimrc` などに定義することでプ
+ラグインの動作をカスタマイズすることが可能です。
+
+g:popdir_options                                               *popdir-options*
+	この変数に以下のキーを持つ辞書型の値を代入することでプラグインの動作をカ
+	スタマイズすることができます。
+
+	指定可能なキーは以下の通りです。
+
+		show_hidden			起動時に隠しファイルを表示するかどうかの真偽値です。
+							デフォルトは false （表示しない）です。この設定値に
+							かかわらず、隠しファイルの表示／非表示は起動後に切り替えることが可能です。
+
+		hidden_pattern		隠しファイルと見なすパターン。デフォルト値は `^\.` で、ドットで始まるファイル／ディレクトリが隠しファイルとみなされます。
+		複数のパターンを指定する場合は `\|` |/bar| を使用することができます。例： `^\.\|\.o$`
+
+			
+		maxheight			ポップアップウィンドウの最大の高さ。デフォルト値は `40` です。
+
+		minheight			ポップアップウィンドウの最小の高さ。デフォルト値は `30` です。
+
+		minwidth			ポップアップウィンドウの最小の幅。デフォルト値は `26` です。
+
+
+==============================================================================
+6. Key Mapping ~
+                                                         *popdir-key-mappings*
+
+The following key mappings are available in the popup window.
+
+
+x
+X
+<Esc>
+	ポップアップウィンドウを閉じます。
+
+<Enter>
+<Space>
+	カーソルがサブディレクトリ上にあればその内容を表示します。
+	カーソルがファイル上にあればそれを開きポップアップウィンドウを閉じます。
+
+-
+ 	親ディレクトリの内容を表示します。
+
+<Home>
+gg
+	先頭行に移動
+
+gj
+	10行下に移動します。<count> が指定された場合は <count> * 10 行下に移動します。
+
+gk
+	10行上に移動します。<count> が指定された場合は <count> * 10 行上に移動します。
+
+<End>
+	最終行に移動
+
+G
+	最終行に移動します。<count> が指定された場合はその行に移動します。
+
+j
+J
+<Down>
+CTRL-N
+	1行下に移動します。<count> が指定された場合は <count> 行下に移動します。
+
+k
+k
+<Up>
+CTRL-N
+	1行上に移動します。<count> が指定された場合は <count> 行上に移動します。
+
+H
+	Line <count> from top of popup
+
+M
+	Middle line of popup
+
+L
+	Line <count> from bottom of pooup
+
+CTRL-F                                                         *popdir-CTRL-F*
+    Page down
+
+CTRL-B                                                         *popdir-CTRL-B*
+    Page up
+
+zt                                                                 *popdir-zt*
+    Cursor line to top of popup
+
+zz                                                                 *popdir-zz*
+    Cursor line to center of popup
+
+zb                                                                 *popdir-zb*
+    Cursor line to bottom of popup
+
+h
+	Toggle display hidden files
+
+%
+	Create new file and edit it
+
+
+
+
+
+
+
+vim:set tw=78 ts=4 noet ft=help norl:

@@ -427,6 +427,7 @@ def Filter(winid: number, key: string): bool
     elseif key == 'r'
         DoView(state)
     elseif key == 'x' || key == 'X' || key == "\<Esc>" || key == "\<C-C>"
+        # TODO: C-Cを削除
         DoClose(state)
     elseif key == 'i'
         DoToggleSize(state)
