@@ -1,48 +1,43 @@
-*popdir.txt*  Plugin for directory browsing in the popup window
+*popdir.txt*	Plugin for directory browsing in the popup window
+								   Version 1.0
 
-Version: 1.0
-Author: Teppei Hamada <temada@gmail.com>
-
-1. Overview                                                     |popdir-intro|
-2. Requirements                                          |popdir-requirements|
-3. Install                                                    |popdir-install|
-4. Command                                                    |popdir-command|
-5. Configuration                                               |popdir-config|
-6. Key-Mapping                                            |popdir-key-mapping|
+1. Overview						|popdir-intro|
+2. Requirements						|popdir-requirements|
+3. Install						|popdir-install|
+4. Command						|popdir-command|
+5. Configuration					|popdir-config|
+6. Key-Mapping						|popdir-key-mapping|
 
 ==============================================================================
-1. Overview ~
-                                                                *popdir-intro*
+1. Overview						*popdir-intro*
 
-このプラグインはディレクトリの内容をポップアップウィンドウに表示し、ファイル
-を開いたり、別のディレクトリに移動したりすることができます。ファイルをコピー
-するなど、ファイルやディレクトリに対する操作も備えています。
-
+This plugin displays the contents of a directory in a popup window, allowing
+you to open selected files or navigate to other directories. It also provides
+features for performing operations on files and directories, such as copying
+or moving them.
 
 ==============================================================================
-2. Requirements ~
-                                                         *popdir-requirements*
+2. Requirements						*popdir-requirements*
 
 This plugin works with Vim 9.2 or later versions that support the popup
 window and Vim9 script.
 
 
 ==============================================================================
-3. Install ~
-                                                              *popdir-install*
+3. Install						*popdir-install*
 
-Place `autoload/popdir.vim` and `plugin/popdir.vim` into runtime directory:
+Place autoload/popdir.vim and plugin/popdir.vim into runtime directory:
 
-    Unix/macOS: >
-        ~/.vim/autoload/popdir.vim
-        ~/.vim/plugin/popdir.vim
+	Unix/macOS: >
+		~/.vim/autoload/popdir.vim
+		~/.vim/plugin/popdir.vim
 <
-    Windows: >
-        %USERPROFILE%\vimfiles\autoload\popdir.vim
-        %USERPROFILE%\vimfiles\plugin\popdir.vim
+	Windows: >
+		%USERPROFILE%\vimfiles\autoload\popdir.vim
+		%USERPROFILE%\vimfiles\plugin\popdir.vim
 <
 
-If you need a help file, place `doc/popdir.txt` into runtime directory and run
+If you need a help file, place doc/popdir.txt into runtime directory and run
 `:helptags ~/.vim/doc` (Unix/macOS) or `:helptags %USERPROFILE%\vimfiles\doc`
 (Windows).
 
@@ -50,156 +45,220 @@ This plugin is invoked with the command |:PopDir|. To assign the execution of
 this command to a keymap, for example, set the following in ~/.vimrc: >
 
     nnoremap <silent> <Leader>d :PopDir<CR>
-<
 
 
 ==============================================================================
-4. Command ~
-                                                              *popdir-command*
+4. Command						*popdir-command*
 
-:PopDir [path]                                         *:PopDir* *popdir-popdir*
-    カーソル付近にポップアップウィンドウを開き [path] で指定されたディレクトリの内容を表示します。
-	ディレクトリのパスは以下のように決定されます。
+:PopDir [path]						*:PopDir* *popdir-popdir*
+	A popup window opens near the cursor, displaying the contents of a
+	directory.  The directory path is determined as follows:
 
-		1. [path] がディレクトリのパスなら、そのディレクトリ
-		2. [path] がファイルのパスなら、そのファイルが置かれているディレクトリ
-		3. [path] が省略されたら、現在のウィンドウで開いているファイルが置かれているディレクトリ
-		4. [path] が省略され現在のウィンドウがファイルに紐付いていないなら、現在のディレクトリ（`getcwd()`の戻り値）
+	1. If [path] is a directory, that directory is used.
+	2. If [path] is a file, the directory containing that file is used.
+	3. If [path] is omitted, the directory containing the file open in the
+	current window is used.
+	4. If [path] is omitted and the current window is not associated with
+	a file, the current directory (the return value of |getcwd()|) is
+	used.
 
-    Example of map to this command: >
+	Example of mapping for this command: >
 
-        nnoremap <silent> <Leader>f :PopDir<CR>
-<
-
-
-==============================================================================
-5. Variable ~
-                                              *popdir-variable* *popdir-config*
-
-`g:popdir_options` というグローバル変数を `~/.vimrc` などに定義することでプ
-ラグインの動作をカスタマイズすることが可能です。
-
-g:popdir_options                                               *popdir-options*
-	この変数に以下のキーを持つ辞書型の値を代入することでプラグインの動作をカ
-	スタマイズすることができます。
-
-	指定可能なキーは以下の通りです。
-
-		show_hidden			起動時に隠しファイルを表示するかどうかの真偽値です。
-							デフォルトは false （表示しない）です。この設定値に
-							かかわらず、隠しファイルの表示／非表示は起動後に切り替えることが可能です。
-
-		hidden_pattern		隠しファイルと見なすパターン。デフォルト値は `^\.` で、ドットで始まるファイル／ディレクトリが隠しファイルとみなされます。
-		複数のパターンを指定する場合は `\|` |/bar| を使用することができます。例： `^\.\|\.o$`
-
-			
-		maxheight			ポップアップウィンドウの最大の高さ。デフォルト値は `40` です。
-
-		minheight			ポップアップウィンドウの最小の高さ。デフォルト値は `30` です。
-
-		minwidth			ポップアップウィンドウの最小の幅。デフォルト値は `26` です。
+	    nnoremap <silent> <Leader>f :PopDir<CR>
 
 
 ==============================================================================
-6. Key Mapping ~
-                                                         *popdir-key-mappings*
+5. Variable						*popdir-variable*
+
+You can customize the plugin's behavior by defining a global variable named
+g:popdir_options in your ~/.vimrc or similar file.
+
+g:popdir_options					*popdir-options*
+	You can customize the plugin's behavior by assigning a dictionary
+	value containing the following keys to this variable.
+
+	The keys that can be specified are as follows:
+
+	show_hidden
+		This is a boolean value that determines whether hidden files
+		are displayed upon startup. The default is |false| (do not
+		display). Regardless of this setting, you can toggle the
+		visibility of hidden files at any time by pressing "h" key.
+
+	hidden_pattern
+		Patterns used to identify hidden files. The default value is
+		"^\.", meaning files or directories that begin with a dot are
+		treated as hidden. You can use "\|" to specify multiple
+		patterns. Example: "^\.\|\.o$"
+>
+	maxheight
+		The maximum height of the popup window. The default value is
+		40.
+
+	minheight
+		The minimum height of the popup window. The default value is
+		30.
+
+	minwidth
+		The minimum width of the popup window. The default value is
+		26.
+
+	yank_register
+		The "y" and "Y" key mappings specify the register to which a
+		filename or path name is copied.
+
+	y, Y キーマップでファイル名やパス名をコピーする先のレジスタ名です。（予定）
+
+
+==============================================================================
+6. Key Mapping						*popdir-key-mappings*
 
 The following key mappings are available in the popup window.
 
+[count] は数値引数を意味しており、キーマップの入力前に数字指定することができます。
 
-x
-X
-<Esc>
+Example：
+
+	j:		1行下に移動
+	3j:		3行下に移動
+
+[count] が省略された場合は 1 が数値引数として与えられたものと見なされます。
+
+
+x								*popdir-x*
+X								*popdir-X*
+<Esc>								*popdir-<Esc>*
 	ポップアップウィンドウを閉じます。
 
-<Enter>
-<Space>
+<Enter>								*popdir-<Enter>*
+<Space>								*popdir-<Space>*
 	カーソルがサブディレクトリ上にあればその内容を表示します。
 	カーソルがファイル上にあればそれを開きポップアップウィンドウを閉じます。
 
--
- 	親ディレクトリの内容を表示します。
+-								*popdir--*
+	親ディレクトリの内容を表示します。
 
-<Home>
-gg
+<Home>								*popdir-<Home>*
+gg								*popdir-gg*
 	先頭行に移動
 
-gj
-	10行下に移動します。<count> が指定された場合は <count> * 10 行下に移動します。
+gj								*popdir-gj*
+	10行下に移動します。[count] が指定された場合は [count] * 10 行下に移動します。
 
-gk
-	10行上に移動します。<count> が指定された場合は <count> * 10 行上に移動します。
+gk								*popdir-gk*
+	10行上に移動します。[count] が指定された場合は [count] * 10 行上に移動します。
 
-<End>
+<End>								*popdir-<End>*
 	最終行に移動
 
-G
-	最終行に移動します。<count> が指定された場合はその行に移動します。
+G								*popdir-G*
+	最終行に移動します。[count] が指定された場合はその行に移動します。
 
-j
-J
-<Down>
-CTRL-N
-	1行下に移動します。<count> が指定された場合は <count> 行下に移動します。
+j								*popdir-j*
+J								*popdir-J*
+<Down>								*popdir-<Down>*
+CTRL-N								*popdir-CTRL-N*
+	1行下に移動します。[count] が指定された場合は [count] 行下に移動します。
 
-k
-k
-<Up>
-CTRL-N
-	1行上に移動します。<count> が指定された場合は <count> 行上に移動します。
+k								*popdir-k*
+k								*popdir-K*
+<Up>								*popdir-<Up>*
+CTRL-P								*popdir-CTRL-P*
+	1行上に移動します。[count] が指定された場合は [count] 行上に移動します。
 
-H
-	Line <count> from top of popup
+H								*popdir-H*
+	Line [count] from top of popup
 
-M
+M								*popdir-M*
 	Middle line of popup
 
-L
-	Line <count> from bottom of pooup
+L								*popdir-L*
+	Line [count] from bottom of pooup
 
-CTRL-F                                                         *popdir-CTRL-F*
+CTRL-F								*popdir-CTRL-F*
     Page down
 
-CTRL-B                                                         *popdir-CTRL-B*
+CTRL-B								*popdir-CTRL-B*
     Page up
 
-zt                                                                 *popdir-zt*
+zt								*popdir-zt*
     Cursor line to top of popup
 
-zz                                                                 *popdir-zz*
+zz								*popdir-zz*
     Cursor line to center of popup
 
-zb                                                                 *popdir-zb*
+zb								*popdir-zb*
     Cursor line to bottom of popup
 
-h
+h								*popdir-h*
 	Toggle display hidden files
 
-%
+%								*popdir-%*
 	Create new file and edit it
 
-D
+D								*popdir-D*
 	カーソル下のファイル／ディレクトリを削除します。ディレクトリは内容が空である必要があります。
 
-~
+~								*popdir-~*
 	ホームディレクトリに移動します。
 
-/
+/								*popdir-/*
 	下方向に検索します。
 
-?
+?								*popdir-?*
 	上方向に検索します。
 
-n
+n								*popdir-n*
 	直近の検索を繰り返します。
 
-N
+N								*popdir-N*
 	直近の検索を逆方向に繰り返します。
 
+CTRL-L								*popdir-CTRL-L*
+	表示中のディレクトリ内容を更新します。
+
+c								*popdir-c*
+	表示中のディレクトリを変更します。
+
+p								*popdir-p*
+	直前に表示していたディレクトリに移動します。
+
+d								*popdir-d*
+	ディレクトリを新規作成します。
+
+R								*popdir-R*
+	カーソル下のファイル／ディレクトリの名前を変更します。
+
+C								*popdir-C*
+	カーソル下のファイルをコピーします。ディレクトリのコピーはサポートされていません。
+
+r								*popdir-r*
+	カーソル下のファイルを読み取り専用で開きます。
+
+x								*popdir-x*
+X								*popdir-X*
+<Esc>								*popdir-<Esc>*
+	ポップアップウィンドウを閉じます。
+
+i								*popdir-i*
+	ファイルサイズの表示／非表示を切り替えます。
+
+s								*popdir-s*
+	カーソル下のファイルを水平方向にウィンドウを分割して開きます。
+
+v								*popdir-v*
+	カーソル下のファイルを垂直方向にウィンドウを分割して開きます。
+
+y								*popdir-y*
+	カーソル下のファイル／ディレクトリ名をコピーします。デフォルトでは無名レジスタ(`"`)にコピーされますが、設定で変更可能です。
+
+Y								*popdir-Y*
+	カーソル下のファイル／ディレクトリ名のフルパスをコピーします。デフォルトでは無名レジスタ(`"`)にコピーされますが、設定で変更可能です。
 
 
 
 
 
 
-vim:set tw=78 ts=4 noet ft=help norl:
+
+vim:set tw=78 ts=8 noet ft=help norl:
