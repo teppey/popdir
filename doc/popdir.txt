@@ -113,30 +113,30 @@ g:popdir_options					*popdir-options*
 ==============================================================================
 6. Key Mapping						*popdir-key-mappings*
 
-The following key mappings are available in the popup window.
-
-[count] は数値引数を意味しており、キーマップの入力前に数字指定することができます。
+The following key mappings are available in the popup window. In the text,
+[count] represents a numeric argument; you can specify a number before a key
+mapping.
 
 Example：
 
-	j:		1行下に移動
-	3j:		3行下に移動
+	j:	1行下に移動
+	3j:	3行下に移動
 
-[count] が省略された場合は 1 が数値引数として与えられたものと見なされます。
-
+If [count] is omitted, it is treated as if a numeric argument of 1 has been
+provided.
 
 x								*popdir-x*
 X								*popdir-X*
 <Esc>								*popdir-<Esc>*
-	ポップアップウィンドウを閉じます。
+	Close the popup window.
 
 <Enter>								*popdir-<Enter>*
 <Space>								*popdir-<Space>*
-	カーソルがサブディレクトリ上にあればその内容を表示します。
-	カーソルがファイル上にあればそれを開きポップアップウィンドウを閉じます。
+	If the cursor is on a directory, it moves to that directory; if it is
+	on a file, the file is opened and the popup window is closed.
 
 -								*popdir--*
-	親ディレクトリの内容を表示します。
+	Move to the parent directory.
 
 <Home>								*popdir-<Home>*
 gg								*popdir-gg*
