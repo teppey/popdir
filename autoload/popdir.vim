@@ -11,6 +11,7 @@ const POPDIR_DEFAULT_OPTIONS: dict<any> = {
     maxheight: 40,
     minheight: 30,
     minwidth: 26,
+    yank_register: '',
 }
 
 export def Open(path: string = ''): void
@@ -50,7 +51,8 @@ export def Open(path: string = ''): void
         filter: Filter,
     })
 
-    const state = State.new(winid, dirpath, file_infos, options.show_hidden, options.hidden_pattern)
+    const state = State.new(winid, dirpath, file_infos, options.show_hidden, options.hidden_pattern,
+                            options.yank_register)
     SetState(winid, state)
 enddef
 
@@ -120,8 +122,10 @@ class State
     var show_size: bool
     var hidden_pattern: string
     var search: tuple<string, Direction>
+    var yank_register: string
 
-    def new(this.winid, this.dirpath, this.file_infos, this.show_hidden, this.hidden_pattern)
+    def new(this.winid, this.dirpath, this.file_infos, this.show_hidden, this.hidden_pattern,
+            this.yank_register)
     enddef
 
     def SetDirPath(dirpath: string): void
@@ -812,12 +816,12 @@ enddef
 
 def DoYankName(state: State): void
     if state.HasCurrent()
-        setreg('', state.current.name)
+        setreg(state.yank_register, state.current.name)
     endif
 enddef
 
 def DoYankPath(state: State): void
     if state.HasCurrent()
-        setreg('', state.current.Path())
+        setreg(state.yank_register, state.current.Path())
     endif
 enddef
