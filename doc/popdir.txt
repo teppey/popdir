@@ -1,31 +1,33 @@
 *popdir.txt*	Plugin for directory browsing in the popup window
 								   Version 1.0
 
-1. Overview						|popdir-intro|
-2. Requirements						|popdir-requirements|
-3. Install						|popdir-install|
-4. Command						|popdir-command|
-5. Configuration					|popdir-config|
-6. Key-Mapping						|popdir-key-mapping|
+1. Introduction					|popdir-intro|
+    1.1 Overview					|popdir-overview|
+    1.2 Requirements					|popdir-requirements|
+    1.3 Install						|popdir-install|
+4. Command					|popdir-command|
+5. Configuration				|popdir-config|
+6. Key-Mapping					|popdir-key-mapping|
 
 ==============================================================================
-1. Overview						*popdir-intro*
+1. Introduction						*popdir-intro*
 
+1.1 Overview ~
+							*popdir-overview*
 This plugin displays the contents of a directory in a popup window, allowing
 you to open selected files or navigate to other directories. It also provides
 features for performing operations on files and directories, such as copying
 or moving them.
 
-==============================================================================
-2. Requirements						*popdir-requirements*
 
-This plugin works with Vim 9.2 or later versions that support the popup
-window and Vim9 script.
+1.2 Requirements ~
+							*popdir-requirements*
+This plugin works with Vim 9.2 or later versions that support the popup window
+and Vim9 script.
 
 
-==============================================================================
-3. Install						*popdir-install*
-
+1.3 Install ~
+							*popdir-install*
 Place autoload/popdir.vim and plugin/popdir.vim into runtime directory:
 
 	Unix/macOS: >
@@ -35,7 +37,6 @@ Place autoload/popdir.vim and plugin/popdir.vim into runtime directory:
 	Windows: >
 		%USERPROFILE%\vimfiles\autoload\popdir.vim
 		%USERPROFILE%\vimfiles\plugin\popdir.vim
-<
 
 If you need a help file, place doc/popdir.txt into runtime directory and run
 `:helptags ~/.vim/doc` (Unix/macOS) or `:helptags %USERPROFILE%\vimfiles\doc`
@@ -44,7 +45,7 @@ If you need a help file, place doc/popdir.txt into runtime directory and run
 This plugin is invoked with the command |:PopDir|. To assign the execution of
 this command to a keymap, for example, set the following in ~/.vimrc: >
 
-    nnoremap <silent> <Leader>d :PopDir<CR>
+    nnoremap <silent> <Leader>f :PopDir<CR>
 
 
 ==============================================================================
