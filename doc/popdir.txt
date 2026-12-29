@@ -107,8 +107,6 @@ g:popdir_options					*popdir-options*
 		The "y" and "Y" key mappings specify the register to which a
 		filename or path name is copied.
 
-	y, Y キーマップでファイル名やパス名をコピーする先のレジスタ名です。（予定）
-
 
 ==============================================================================
 6. Key Mapping						*popdir-key-mappings*
@@ -119,14 +117,13 @@ mapping.
 
 Example：
 
-	j:	1行下に移動
-	3j:	3行下に移動
+	j:	one line downward
+	3j:	three line downward
 
 If [count] is omitted, it is treated as if a numeric argument of 1 has been
 provided.
 
 x								*popdir-x*
-X								*popdir-X*
 <Esc>								*popdir-<Esc>*
 	Close the popup window.
 
@@ -140,91 +137,90 @@ X								*popdir-X*
 
 <Home>								*popdir-<Home>*
 gg								*popdir-gg*
-	先頭行に移動
+	Move to the first line.
 
 gj								*popdir-gj*
-	10行下に移動します。[count] が指定された場合は [count] * 10 行下に移動します。
+	[count] * 10 lines downward.
 
 gk								*popdir-gk*
-	10行上に移動します。[count] が指定された場合は [count] * 10 行上に移動します。
+	[count] * 10 lines upward.
 
 <End>								*popdir-<End>*
-	最終行に移動
+	Move to the last line.
 
 G								*popdir-G*
-	最終行に移動します。[count] が指定された場合はその行に移動します。
+	Go to line [count], default last line.
 
 j								*popdir-j*
-J								*popdir-J*
 <Down>								*popdir-<Down>*
 CTRL-N								*popdir-CTRL-N*
-	1行下に移動します。[count] が指定された場合は [count] 行下に移動します。
+	[count] lines downward.
 
 k								*popdir-k*
-k								*popdir-K*
 <Up>								*popdir-<Up>*
 CTRL-P								*popdir-CTRL-P*
-	1行上に移動します。[count] が指定された場合は [count] 行上に移動します。
+	[count] lines upward.
 
 H								*popdir-H*
-	Line [count] from top of popup
+	To line [count] from top of the popup window.
 
 M								*popdir-M*
-	Middle line of popup
+	To middle line of the popup window.
 
 L								*popdir-L*
-	Line [count] from bottom of pooup
+	To line [count] from bottom of the popup window.
 
 CTRL-F								*popdir-CTRL-F*
-    Page down
+    Scroll the popup window forward [count] pages.
 
 CTRL-B								*popdir-CTRL-B*
-    Page up
+    Scroll the popup window backward [count] pages.
 
 zt								*popdir-zt*
-    Cursor line to top of popup
+    Cursor line to top of the popup window.
 
 zz								*popdir-zz*
-    Cursor line to center of popup
+    Cursor line to center of the popup window.
 
 zb								*popdir-zb*
-    Cursor line to bottom of popup
+    Cursor line to bottom of popup window.
 
 h								*popdir-h*
-	Toggle display hidden files
+	Toggle the display of hidden files.
 
 %								*popdir-%*
-	Create new file and edit it
+	Create a new file and edit it
 
 D								*popdir-D*
-	カーソル下のファイル／ディレクトリを削除します。ディレクトリは内容が空である必要があります。
+	Deletes the file or directory at the cursor position. The directory
+	must be empty.
 
 ~								*popdir-~*
-	ホームディレクトリに移動します。
+	Move to the home directory.
 
 /								*popdir-/*
-	下方向に検索します。
+	Search forward.
 
 ?								*popdir-?*
-	上方向に検索します。
+	Search backward.
 
 n								*popdir-n*
-	直近の検索を繰り返します。
+	Repeat the latest search.
 
 N								*popdir-N*
-	直近の検索を逆方向に繰り返します。
+	Repeat the latest search in the opposite direction.
 
 CTRL-L								*popdir-CTRL-L*
-	表示中のディレクトリ内容を更新します。
+	Update to the latest directory contents.
 
 c								*popdir-c*
-	表示中のディレクトリを変更します。
+	Change the directory to be displayed.
 
 p								*popdir-p*
-	直前に表示していたディレクトリに移動します。
+	Move to the previous directory.
 
 d								*popdir-d*
-	ディレクトリを新規作成します。
+	Create a new directory.
 
 R								*popdir-R*
 	カーソル下のファイル／ディレクトリの名前を変更します。

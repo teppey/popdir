@@ -377,9 +377,11 @@ def Filter(winid: number, key: string): bool
         endif
     elseif key == 'j' || key == 'J' || key == "\<Down>" || key == "\<C-N>"
         # j, J, <Down>, <C-N>: <count> lines downward
+        # TODO: J を削除
         DoUpDown(state, 1)
     elseif key == 'k' || key == 'K' || key == "\<Up>" || key == "\<C-P>"
         # k: <count> lines upward
+        # TODO: K を削除
         DoUpDown(state, -1)
     elseif index(COMMAND_AS_IS, key) >= 0
         # H: Line <count> from top of window
@@ -427,7 +429,7 @@ def Filter(winid: number, key: string): bool
     elseif key == 'r'
         DoView(state)
     elseif key == 'x' || key == 'X' || key == "\<Esc>" || key == "\<C-C>"
-        # TODO: C-Cを削除
+        # TODO: X, C-Cを削除
         DoClose(state)
     elseif key == 'i'
         DoToggleSize(state)
