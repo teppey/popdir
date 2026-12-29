@@ -171,19 +171,19 @@ L								*popdir-L*
 	To line [count] from bottom of the popup window.
 
 CTRL-F								*popdir-CTRL-F*
-    Scroll the popup window forward [count] pages.
+	Scroll the popup window forward [count] pages.
 
 CTRL-B								*popdir-CTRL-B*
-    Scroll the popup window backward [count] pages.
+	Scroll the popup window backward [count] pages.
 
 zt								*popdir-zt*
-    Cursor line to top of the popup window.
+	Cursor line to top of the popup window.
 
 zz								*popdir-zz*
-    Cursor line to center of the popup window.
+	Cursor line to center of the popup window.
 
 zb								*popdir-zb*
-    Cursor line to bottom of popup window.
+	Cursor line to bottom of popup window.
 
 h								*popdir-h*
 	Toggle the display of hidden files.
@@ -223,38 +223,31 @@ d								*popdir-d*
 	Create a new directory.
 
 R								*popdir-R*
-	カーソル下のファイル／ディレクトリの名前を変更します。
+	Rename the file or directory under the cursor.
 
 C								*popdir-C*
-	カーソル下のファイルをコピーします。ディレクトリのコピーはサポートされていません。
+	Copies the file at the cursor position. Copying directories is not
+	supported.
 
 r								*popdir-r*
-	カーソル下のファイルを読み取り専用で開きます。
-
-x								*popdir-x*
-X								*popdir-X*
-<Esc>								*popdir-<Esc>*
-	ポップアップウィンドウを閉じます。
+	Open the file in read-only mode.
 
 i								*popdir-i*
-	ファイルサイズの表示／非表示を切り替えます。
+	Toggles the display of file sizes.
 
 s								*popdir-s*
-	カーソル下のファイルを水平方向にウィンドウを分割して開きます。
+	Split the window horizontally and open the file.
 
 v								*popdir-v*
-	カーソル下のファイルを垂直方向にウィンドウを分割して開きます。
+	Split the window vertically and open the file.
 
 y								*popdir-y*
-	カーソル下のファイル／ディレクトリ名をコピーします。デフォルトでは無名レジスタ(`"`)にコピーされますが、設定で変更可能です。
-
 Y								*popdir-Y*
-	カーソル下のファイル／ディレクトリ名のフルパスをコピーします。デフォルトでは無名レジスタ(`"`)にコピーされますが、設定で変更可能です。
-
-
-
-
-
+	Copies the file/directory name under the cursor. "y" will copy only
+	the name, "Y" will copy the full path. By default it is copied to an
+	anonymous register (`"`), but you can change it to another register.
+	For details, see the description of the "yank_register" key in
+	|popdir-options|.
 
 
 vim:set tw=78 ts=8 noet ft=help norl:
