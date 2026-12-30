@@ -8,6 +8,11 @@
 4. Command					|popdir-command|
 5. Configuration				|popdir-config|
 6. Key-Mapping					|popdir-key-mapping|
+    6.1 Moving						|popdir-moving|
+    6.2 File system					|popdir-filesystem|
+    6.3 View						|popdir-view|
+    6.4 Open						|popdir-open|
+    6.5 Miscellaneous					|popdir-misc|
 
 ==============================================================================
 1. Introduction						*popdir-intro*
@@ -62,6 +67,9 @@ this command to a keymap, for example, set the following in ~/.vimrc: >
 	4. If [path] is omitted and the current window is not associated with
 	a file, the current directory (the return value of |getcwd()|) is
 	used.
+
+	The opened popup window can be closed by pressing the "x" key or the
+	<ESC> key.
 
 	Example of mapping for this command: >
 
@@ -124,17 +132,9 @@ Example：
 If [count] is omitted, it is treated as if a numeric argument of 1 has been
 provided.
 
-x								*popdir-x*
-<Esc>								*popdir-<Esc>*
-	Close the popup window.
 
-<Enter>								*popdir-<Enter>*
-<Space>								*popdir-<Space>*
-	If the cursor is on a directory, it moves to that directory; if it is
-	on a file, the file is opened and the popup window is closed.
-
--								*popdir--*
-	Move to the parent directory.
+6.1 Moving ~
+							*popdir-moving-cursor*
 
 <Home>								*popdir-<Home>*
 gg								*popdir-gg*
@@ -186,19 +186,6 @@ zz								*popdir-zz*
 zb								*popdir-zb*
 	Cursor line to bottom of popup window.
 
-h								*popdir-h*
-	Toggle the display of hidden files.
-
-%								*popdir-%*
-	Create a new file and edit it
-
-D								*popdir-D*
-	Deletes the file or directory at the cursor position. The directory
-	must be empty.
-
-~								*popdir-~*
-	Move to the home directory.
-
 /								*popdir-/*
 	Search forward.
 
@@ -211,14 +198,12 @@ n								*popdir-n*
 N								*popdir-N*
 	Repeat the latest search in the opposite direction.
 
-CTRL-L								*popdir-CTRL-L*
-	Update to the latest directory contents.
 
-c								*popdir-c*
-	Change the directory to be displayed.
+6.2 File system ~
+								*popdir-file*
 
-p								*popdir-p*
-	Move to the previous directory.
+%								*popdir-%*
+	Create a new file and edit it
 
 d								*popdir-d*
 	Create a new directory.
@@ -230,17 +215,60 @@ C								*popdir-C*
 	Copies the file at the cursor position. Copying directories is not
 	supported.
 
-r								*popdir-r*
-	Open the file in read-only mode.
+D								*popdir-D*
+	Deletes the file or directory at the cursor position. The directory
+	must be empty.
+
+
+6.3 View ~
+								*popdir-view*
+
+-								*popdir--*
+	Move to the parent directory.
+
+h								*popdir-h*
+	Toggle the display of hidden files.
 
 i								*popdir-i*
 	Toggles the display of file sizes.
+
+~								*popdir-~*
+	Move to the home directory.
+
+CTRL-L								*popdir-CTRL-L*
+	Update to the latest directory contents.
+
+c								*popdir-c*
+	Change the directory to be displayed.
+
+p								*popdir-p*
+	Move to the previous directory.
+
+
+6.4 Open ~
+								*popdir-open*
+
+<Enter>								*popdir-<Enter>*
+<Space>								*popdir-<Space>*
+	If the cursor is on a directory, it moves to that directory; if it is
+	on a file, the file is opened and the popup window is closed.
+
+r								*popdir-r*
+	Open the file in read-only mode.
 
 s								*popdir-s*
 	Split the window horizontally and open the file.
 
 v								*popdir-v*
 	Split the window vertically and open the file.
+
+
+6.5 Miscellaneous ~
+								*popdir-misc*
+
+x								*popdir-x*
+<Esc>								*popdir-<Esc>*
+	Close the popup window.
 
 y								*popdir-y*
 Y								*popdir-Y*
