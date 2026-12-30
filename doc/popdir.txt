@@ -8,10 +8,10 @@
 4. Command					|popdir-command|
 5. Configuration				|popdir-config|
 6. Key-Mapping					|popdir-key-mapping|
-    6.1 Moving						|popdir-moving|
-    6.2 File system					|popdir-filesystem|
-    6.3 View						|popdir-view|
-    6.4 Open						|popdir-open|
+    6.1 Moving cursor					|popdir-moving|
+    6.2 File system operation				|popdir-filesystem|
+    6.3 Change view					|popdir-view|
+    6.4 Open file					|popdir-open|
     6.5 Miscellaneous					|popdir-misc|
 
 ==============================================================================
@@ -199,7 +199,7 @@ N								*popdir-N*
 	Repeat the latest search in the opposite direction.
 
 
-6.2 File system ~
+6.2 File system operation ~
 								*popdir-file*
 
 %								*popdir-%*
@@ -220,7 +220,7 @@ D								*popdir-D*
 	must be empty.
 
 
-6.3 View ~
+6.3 Change view ~
 								*popdir-view*
 
 -								*popdir--*
@@ -245,7 +245,7 @@ p								*popdir-p*
 	Move to the previous directory.
 
 
-6.4 Open ~
+6.4 Open file~
 								*popdir-open*
 
 <Enter>								*popdir-<Enter>*
