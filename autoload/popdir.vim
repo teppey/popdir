@@ -25,12 +25,18 @@ export def Open(path: string = ''): void
         endif
     endif
 
-    if !isdirectory(dirpath)
-        ShowError($'"{dirpath}" is not a directory')
+    dirpath = TrimSlash(fnamemodify(dirpath, ':p'))
+    const ftype = getftype(dirpath)
+    if empty(ftype)
+        ShowError($'No such file or directory: {dirpath}')
         return
     endif
 
-    dirpath = TrimSlash(fnamemodify(dirpath, ':p'))
+    var fname: string
+    if ftype != 'dir'
+        fname = fnamemodify(dirpath, ':t')
+        dirpath = Parent(dirpath)
+    endif
 
     final options: dict<any> = copy(POPDIR_DEFAULT_OPTIONS)
     if exists('g:popdir_options')
@@ -54,6 +60,10 @@ export def Open(path: string = ''): void
     const state = State.new(winid, dirpath, file_infos, options.show_hidden, options.hidden_pattern,
                             options.yank_register)
     SetState(winid, state)
+
+    if !empty(fname)
+        FindAndMove(state, fname)
+    endif
 enddef
 
 enum Direction
@@ -758,7 +768,7 @@ def DoCopyFile(state: State): void
     endif
 enddef
 
-def FindAndMove(state: State, name: string)
+def FindAndMove(state: State, name: string): void
     const index = indexof(state.file_infos,  (i, finfo) => finfo.name == name)
     if index != -1
         win_execute(state.winid, $'vim9 cursor({index + 1}, 1)')
