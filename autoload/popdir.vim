@@ -645,6 +645,7 @@ def DoRefresh(state: State): void
 enddef
 
 def DoChangeDirectory(state: State): void
+    # TODO: expand() ではなく fnamemodify() を使う
     const dirpath = expand(trim(input('Change directory: ', '', 'dir')))
     if empty(dirpath)
         return
