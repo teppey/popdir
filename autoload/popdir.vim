@@ -32,7 +32,7 @@ export def Open(path: string = ''): void
         return
     endif
 
-    var fname: string
+    var fname = ''
     if ftype != 'dir'
         fname = fnamemodify(dirpath, ':t')
         dirpath = Parent(dirpath)
@@ -655,16 +655,29 @@ def DoRefresh(state: State): void
 enddef
 
 def DoChangeDirectory(state: State): void
-    # TODO: expand() ではなく fnamemodify() を使う
-    const dirpath = expand(trim(input('Change directory: ', '', 'dir')))
+    var dirpath = trim(input('Change directory: ', '', 'file'))
     if empty(dirpath)
         return
     endif
-    if !isdirectory(dirpath)
-        ShowError($'No such directory: {dirpath}')
+
+    dirpath = TrimSlash(fnamemodify(dirpath, ':p'))
+    const ftype = getftype(dirpath)
+    if empty(ftype)
+        ShowError($'No such file or directory: {dirpath}')
         return
     endif
+
+    var fname = ''
+    if ftype != 'dir'
+        fname = fnamemodify(dirpath, ':t')
+        dirpath = Parent(dirpath)
+    endif
+
     Update(state.winid, dirpath)
+
+    if !empty(fname)
+        FindAndMove(state, fname)
+    endif
 enddef
 
 def DoPrevDir(state: State): void
