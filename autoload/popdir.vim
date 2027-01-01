@@ -660,6 +660,10 @@ def DoChangeDirectory(state: State): void
         return
     endif
 
+    if !isabsolutepath(dirpath)
+        dirpath = $'{state.dirpath}/{dirpath}'
+    endif
+
     dirpath = TrimSlash(fnamemodify(dirpath, ':p'))
     const ftype = getftype(dirpath)
     if empty(ftype)
