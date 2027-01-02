@@ -345,6 +345,22 @@ def ClearCommandLine(): void
     echo ''
 enddef
 
+def InputWithChdir(dirpath: string, prompt: string, text: string, completion: string): string
+    const prev_dir = chdir(dirpath, 'window')
+    if empty(prev_dir)
+        return ''
+    endif
+
+    var result = ''
+    try
+        result = input(prompt, text, completion)
+    finally
+        chdir(prev_dir, 'window')
+    endtry
+
+    return result
+enddef
+
 const COMMAND_AS_IS = ['H', 'L', 'M', "\<C-F>", "\<C-B>"]
 const COMMAND_SCROLL_CURSOR = ['z', 't', 'b']
 
@@ -655,7 +671,7 @@ def DoRefresh(state: State): void
 enddef
 
 def DoChangeDirectory(state: State): void
-    var dirpath = trim(input('Change directory: ', '', 'file'))
+    var dirpath = trim(InputWithChdir(state.dirpath, 'Change directory: ', '', 'file'))
     if empty(dirpath)
         return
     endif
